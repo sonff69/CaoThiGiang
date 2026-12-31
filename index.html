@@ -1985,7 +1985,7 @@
     .intro-card {
       position: relative;
       width: min(500px, 100%);
-      padding: 36px 32px 32px;
+      padding: 40px 34px 36px;
       text-align: center;
       background:
         repeating-linear-gradient(
@@ -2024,28 +2024,10 @@
       pointer-events: none;
     }
     .intro-bfly {
-      position: absolute; top: 38px; left: -24px; width: 56px;
+      position: absolute; top: 20px; left: -22px; width: 54px;
       filter: drop-shadow(0 6px 10px rgba(143, 37, 77, 0.16));
       animation: flutter 4.2s ease-in-out infinite;
       pointer-events: none;
-    }
-    .intro-polaroid {
-      width: 118px;
-      margin: 0 auto 14px;
-      padding: 6px 6px 18px;
-      background: #fff;
-      border-radius: 6px;
-      box-shadow: 0 12px 26px rgba(74, 24, 43, 0.18), 0 0 0 1.5px #f2d5e0;
-      transform: rotate(3deg);
-      transition: transform 320ms var(--ease-spring);
-    }
-    .intro-polaroid:hover { transform: rotate(-2deg) scale(1.06); }
-    .intro-polaroid img {
-      width: 100%;
-      aspect-ratio: 1;
-      object-fit: cover;
-      object-position: center 22%;
-      border-radius: 3px;
     }
     .intro-title-svg {
       width: min(390px, 84%);
@@ -2122,8 +2104,7 @@
     }
     .replay-intro-link:hover { color: var(--pill-deep); }
     @media (max-width: 540px) {
-      .intro-card { padding: 28px 20px 26px; transform: rotate(-0.6deg); }
-      .intro-polaroid { width: 100px; }
+      .intro-card { padding: 34px 22px 30px; transform: rotate(-0.6deg); }
       .intro-star-a { width: 38px; top: -16px; right: -10px; }
       .intro-star-b { width: 34px; bottom: -14px; left: -10px; }
       .intro-bfly { width: 40px; left: -12px; top: 26px; }
@@ -2167,11 +2148,7 @@
       <img class="intro-star-b" src="assets/hero-star.png" alt="" aria-hidden="true" />
       <img class="intro-bfly" src="assets/hero-butterfly.png" alt="" aria-hidden="true" />
 
-      <div class="intro-polaroid">
-        <img src="avt.jpg" alt="Cao Thị Giang" />
-      </div>
-
-      <span class="dymo-pill rose" style="font-size:0.75rem;margin-bottom:8px;">✦ Digital Portfolio · USSH</span>
+      <span class="dymo-pill rose" style="font-size:0.78rem;margin-bottom:12px;">✦ Digital Portfolio · USSH</span>
 
       <svg class="intro-title-svg" id="introTitle" viewBox="0 0 440 94" role="img" aria-label="Cao Thị Giang">
         <text x="220" y="68" text-anchor="middle" font-family="Lobster, cursive" font-size="62" fill="#8f254d" stroke="#8f254d" stroke-width="18" stroke-linejoin="round" transform="translate(3 4)">Cao Thị Giang</text>
