@@ -704,8 +704,8 @@
     .nb-sheet {
       position: relative;
       width: min(100%, 490px);
-      min-height: 468px;
-      padding: 26px 26px 56px;
+      min-height: 528px;
+      padding: 26px 26px 128px;
       transform: rotate(-3.2deg);
       background:
         repeating-linear-gradient(
@@ -827,7 +827,7 @@
     /* Signature stamp "by: giang" */
     .sig-stamp {
       position: absolute;
-      top: 148px; left: 8px;
+      top: 132px; left: 8px;
       z-index: 32;
       font-family: var(--font-body);
       font-weight: 800;
@@ -867,16 +867,16 @@
 
     /* Label-maker sticker positions — balanced left & right rails */
     .hero-tag { position: absolute; z-index: 33; }
-    .ht-mssv { left: 10px; top: 50%; transform: rotate(-4deg); }
-    .ht-major { right: 14px; top: 57%; transform: rotate(2.2deg); }
-    .ht-class { right: 20px; top: 37%; transform: rotate(3.2deg); }
-    .ht-dob { right: 4px; top: 47%; transform: rotate(-1.5deg); }
+    .ht-mssv { left: 8px; top: 43%; transform: rotate(-4deg); }
+    .ht-major { right: 14px; top: 53%; transform: rotate(2.2deg); }
+    .ht-class { right: 20px; top: 34%; transform: rotate(3.2deg); }
+    .ht-dob { right: 4px; top: 43.5%; transform: rotate(-1.5deg); }
 
-    /* Chat speech bubble (airy gap below 25030344 & above Cao Thị) */
+    /* Chat speech bubble (airy gap below 25030344 & clear of socials + name) */
     .speech-bubble {
       position: absolute;
-      left: -6px;
-      top: 62%;
+      left: -12px;
+      top: 53%;
       z-index: 34;
       background: #fff;
       color: var(--ink-chat);
@@ -907,12 +907,78 @@
       to { opacity: 1; transform: scale(1) rotate(-2deg); }
     }
 
+    /* Social Media Sticker Buttons directly under portrait */
+    .hero-socials {
+      position: relative;
+      z-index: 37;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      margin: 26px auto 0;
+      width: fit-content;
+      padding: 6px 12px;
+      background: rgba(255, 252, 253, 0.92);
+      border: 2px solid #f4c2d4;
+      border-radius: var(--radius-pill);
+      box-shadow: 3px 3px 0 var(--pill-shadow-pink), 0 8px 18px rgba(74, 24, 43, 0.08);
+    }
+    .social-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: #fff;
+      border: 2px solid var(--pill-shadow-pink);
+      color: var(--ink-berry);
+      box-shadow: 2px 2px 0 rgba(255, 162, 194, 0.72);
+      transition: transform 220ms var(--ease-spring), box-shadow 200ms var(--ease-spring), background 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+    .social-btn svg { width: 19px; height: 19px; display: block; }
+    .social-btn:hover {
+      transform: translate(-1.5px, -3px) scale(1.09) rotate(-4deg);
+      box-shadow: 4px 5px 0 rgba(184, 51, 98, 0.35);
+      color: #fff;
+      border-color: var(--ink-berry);
+    }
+    .social-btn.ig:hover { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .social-btn.fb:hover { background: #1877f2; }
+    .social-btn.lk:hover { background: linear-gradient(135deg, #ffd447, #f5a623); color: #3a2305; }
+    .social-btn.tt:hover { background: #16161b; }
+    .social-btn::after {
+      content: attr(data-label);
+      position: absolute;
+      bottom: calc(100% + 7px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--ink-berry);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease, transform 180ms var(--ease-spring);
+    }
+    .social-btn:hover::after,
+    .social-btn:focus-visible::after {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     /* Outlined double-stroke hero name lockup — perfectly centered across notebook */
     .hero-name-zone {
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
-      bottom: 20px;
+      bottom: 16px;
       z-index: 36;
       display: flex;
       flex-direction: column;
@@ -1850,20 +1916,24 @@
       main { padding: 0 14px 72px; }
       .brand-badge { display: none; }
       .collage-zone { min-height: 440px; }
-      .nb-sheet { min-height: 360px; padding: 18px 16px 34px; transform: rotate(-1.5deg); }
+      .nb-sheet { min-height: 432px; padding: 18px 16px 108px; transform: rotate(-1.5deg); }
       .polaroid-kitten { width: 76px; padding: 5px 5px 14px; top: -18px; left: -6px; }
       .phone-dangler { top: 4px; left: -12px; }
+      .phone-badge-hint { display: none; }
       .phone-img { width: 42px; }
       .phone-cord { height: 22px; }
-      .sig-stamp { top: 132px; left: 36px; font-size: 0.84rem; padding: 2px 7px; }
+      .sig-stamp { top: 118px; left: 36px; font-size: 0.84rem; padding: 2px 7px; }
       .portrait-wrap { width: 204px; margin: -18px auto 0; }
       .hero-tag .dymo-pill { font-size: 0.72rem; padding: 3px 8px; }
-      .ht-mssv { left: 34px; top: 53%; }
-      .ht-major { right: -2px; top: 55%; left: auto; }
-      .ht-class { right: 2px; top: 36%; }
-      .ht-dob { right: -4px; top: 45%; }
-      .speech-bubble { top: 64%; left: 2px; font-size: 0.78rem; padding: 7px 12px; }
-      .hero-name-zone { left: 50%; transform: translateX(-50%); bottom: 6px; }
+      .ht-mssv { left: 34px; top: 41%; }
+      .ht-major { right: -2px; top: 49%; left: auto; }
+      .ht-class { right: 2px; top: 30%; }
+      .ht-dob { right: -4px; top: 39.5%; }
+      .speech-bubble { top: 51%; left: 2px; font-size: 0.76rem; padding: 6px 11px; }
+      .hero-socials { gap: 8px; padding: 5px 10px; margin-top: 22px; }
+      .social-btn { width: 35px; height: 35px; }
+      .social-btn svg { width: 17px; height: 17px; }
+      .hero-name-zone { left: 50%; transform: translateX(-50%); bottom: 10px; }
       .hero-name-svg { width: 300px; }
       .hero-sub-pill { margin: -8px 0 0 0; font-size: 0.76rem; padding: 4px 12px; }
       .ps-1 { width: 32px; top: -14px; right: 4px; }
@@ -1878,6 +1948,185 @@
       .bgm-meta { display: none; }
       .bgm-dock { right: 12px; bottom: 12px; padding: 5px; }
       .bgm-play-btn { width: 38px; height: 38px; }
+    }
+
+    /* ================================================================
+       13. DREAMY Y2K INTRO / WELCOME COVER SCREEN
+       ================================================================ */
+    body.intro-open { overflow: hidden; }
+    body.intro-open .site-header,
+    body.intro-open main,
+    body.intro-open .site-footer,
+    body.intro-open .bgm-dock {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.985) translateY(10px);
+    }
+    .site-header, main, .site-footer, .bgm-dock {
+      transition: opacity 480ms var(--ease-soft), transform 520ms var(--ease-spring);
+    }
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 248, 251, 0.34), rgba(243, 197, 208, 0.24));
+      transition: opacity 520ms var(--ease-soft), transform 560ms var(--ease-spring), visibility 520ms;
+    }
+    .intro-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(1.06);
+    }
+    .intro-card {
+      position: relative;
+      width: min(500px, 100%);
+      padding: 36px 32px 32px;
+      text-align: center;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 31px,
+          rgba(227, 211, 216, 0.55) 31px,
+          rgba(227, 211, 216, 0.55) 32.5px
+        ),
+        linear-gradient(180deg, rgba(255, 254, 252, 0.96) 0%, rgba(252, 246, 249, 0.96) 100%);
+      border: 3px solid #fff;
+      border-radius: 26px;
+      box-shadow:
+        0 0 0 2.5px rgba(255, 162, 194, 0.78),
+        8px 10px 0 rgba(255, 162, 194, 0.44),
+        0 28px 60px rgba(74, 24, 43, 0.2);
+      transform: rotate(-1.2deg);
+      animation: introCardIn 680ms var(--ease-spring) both;
+    }
+    @keyframes introCardIn {
+      from { opacity: 0; transform: translateY(28px) scale(0.92) rotate(-4deg); }
+      to { opacity: 1; transform: translateY(0) scale(1) rotate(-1.2deg); }
+    }
+    .intro-tape-l { top: -12px; left: 28px; transform: rotate(-8deg); }
+    .intro-tape-r { top: -12px; right: 28px; transform: rotate(9deg); }
+    .intro-star-a {
+      position: absolute; top: -22px; right: -16px; width: 52px;
+      filter: drop-shadow(0 8px 12px rgba(184, 51, 98, 0.22));
+      animation: starFloat 4.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .intro-star-b {
+      position: absolute; bottom: -18px; left: -18px; width: 44px; --sr: -12deg;
+      filter: drop-shadow(0 8px 12px rgba(184, 51, 98, 0.22));
+      animation: starFloat 5.6s ease-in-out -1.5s infinite;
+      pointer-events: none;
+    }
+    .intro-bfly {
+      position: absolute; top: 38px; left: -24px; width: 56px;
+      filter: drop-shadow(0 6px 10px rgba(143, 37, 77, 0.16));
+      animation: flutter 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .intro-polaroid {
+      width: 118px;
+      margin: 0 auto 14px;
+      padding: 6px 6px 18px;
+      background: #fff;
+      border-radius: 6px;
+      box-shadow: 0 12px 26px rgba(74, 24, 43, 0.18), 0 0 0 1.5px #f2d5e0;
+      transform: rotate(3deg);
+      transition: transform 320ms var(--ease-spring);
+    }
+    .intro-polaroid:hover { transform: rotate(-2deg) scale(1.06); }
+    .intro-polaroid img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      object-position: center 22%;
+      border-radius: 3px;
+    }
+    .intro-title-svg {
+      width: min(390px, 84%);
+      height: auto;
+      margin: 4px auto 0;
+      display: block;
+      overflow: visible;
+      filter: drop-shadow(0 6px 12px rgba(143, 37, 77, 0.22));
+    }
+    .intro-sub {
+      margin: 6px 0 4px;
+      font-family: var(--font-round);
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--ink-berry);
+    }
+    .intro-desc {
+      margin: 0 auto 20px;
+      max-width: 34ch;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .intro-cta {
+      position: relative;
+      padding: 13px 32px;
+      font-size: 1.04rem;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, #cf3f73 0%, var(--pill-active) 100%);
+      color: #fff;
+      border: 2.5px solid var(--ink-berry);
+      box-shadow: 4px 4px 0 var(--ink-berry), 0 12px 28px rgba(184, 51, 98, 0.34);
+      font-family: var(--font-round);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 220ms var(--ease-spring), box-shadow 220ms var(--ease-spring);
+      animation: ctaPulse 2.6s ease-in-out infinite;
+    }
+    @keyframes ctaPulse {
+      0%, 100% { box-shadow: 4px 4px 0 var(--ink-berry), 0 12px 26px rgba(184, 51, 98, 0.32); }
+      50% { box-shadow: 4px 4px 0 var(--ink-berry), 0 16px 34px rgba(221, 35, 82, 0.46), 0 0 0 8px rgba(255, 162, 194, 0.28); }
+    }
+    .intro-cta:hover {
+      animation: none;
+      transform: translate(-2px, -3px) scale(1.04);
+      box-shadow: 6px 6px 0 var(--ink-berry), 0 18px 34px rgba(184, 51, 98, 0.42);
+    }
+    .intro-cta:active {
+      transform: translate(1px, 1px) scale(0.98);
+      box-shadow: 2px 2px 0 var(--ink-berry);
+    }
+    .intro-hint {
+      margin: 14px 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .replay-intro-link {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      margin-left: 6px;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .replay-intro-link:hover { color: var(--pill-deep); }
+    @media (max-width: 540px) {
+      .intro-card { padding: 28px 20px 26px; transform: rotate(-0.6deg); }
+      .intro-polaroid { width: 100px; }
+      .intro-star-a { width: 38px; top: -16px; right: -10px; }
+      .intro-star-b { width: 34px; bottom: -14px; left: -10px; }
+      .intro-bfly { width: 40px; left: -12px; top: 26px; }
     }
 
     /* Reduced Motion Support */
@@ -1908,6 +2157,39 @@
 
   <!-- Falling Sakura Petals Canvas -->
   <canvas id="sakuraCanvas" aria-hidden="true"></canvas>
+
+  <!-- Dreamy Y2K Intro Welcome Cover (click button to open portfolio + start music) -->
+  <div class="intro-overlay" id="introOverlay" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="intro-card">
+      <div class="washi-tape intro-tape-l" aria-hidden="true"></div>
+      <div class="washi-tape intro-tape-r" aria-hidden="true"></div>
+      <img class="intro-star-a" src="assets/hero-star.png" alt="" aria-hidden="true" />
+      <img class="intro-star-b" src="assets/hero-star.png" alt="" aria-hidden="true" />
+      <img class="intro-bfly" src="assets/hero-butterfly.png" alt="" aria-hidden="true" />
+
+      <div class="intro-polaroid">
+        <img src="avt.jpg" alt="Cao Thị Giang" />
+      </div>
+
+      <span class="dymo-pill rose" style="font-size:0.75rem;margin-bottom:8px;">✦ Digital Portfolio · USSH</span>
+
+      <svg class="intro-title-svg" id="introTitle" viewBox="0 0 440 94" role="img" aria-label="Cao Thị Giang">
+        <text x="220" y="68" text-anchor="middle" font-family="Lobster, cursive" font-size="62" fill="#8f254d" stroke="#8f254d" stroke-width="18" stroke-linejoin="round" transform="translate(3 4)">Cao Thị Giang</text>
+        <text x="220" y="68" text-anchor="middle" font-family="Lobster, cursive" font-size="62" fill="#ffffff" stroke="#ffffff" stroke-width="10" stroke-linejoin="round">Cao Thị Giang</text>
+        <text x="220" y="68" text-anchor="middle" font-family="Lobster, cursive" font-size="62" fill="#fa9fc0">Cao Thị Giang</text>
+      </svg>
+
+      <p class="intro-sub">QHX 7 · Điện ảnh &amp; Nghệ thuật đại chúng</p>
+      <p class="intro-desc">Chào bạn ghé thăm góc hồ sơ số nhỏ xinh của mình — nơi lưu lại trọn vẹn 06 bài tập học phần và hành trình sáng tạo cùng AI&nbsp;🌸</p>
+
+      <button class="intro-cta" id="enterPortfolioBtn" type="button">
+        <span>Mở Portfolio</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+
+      <p class="intro-hint">♪ Nhấn để mở hồ sơ &amp; phát nhạc nền</p>
+    </div>
+  </div>
 
   <!-- Shared SVG Symbol Definitions (Puffy 3D Star, Metallic Chrome Clip) -->
   <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
@@ -2055,6 +2337,22 @@
             <!-- Clean Avatar Frame -->
             <div class="portrait-wrap">
               <img src="avt.jpg" alt="Ảnh đại diện Cao Thị Giang" />
+            </div>
+
+            <!-- Social Media Links directly under portrait -->
+            <div class="hero-socials" aria-label="Mạng xã hội của Cao Thị Giang">
+              <a class="social-btn ig" href="https://www.instagram.com/emm.gnaig?dmpr=MWt1YmxwcmowMWJueQ%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" data-label="Instagram" aria-label="Instagram @emm.gnaig">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a class="social-btn fb" href="https://www.facebook.com/share/1Er5jkXi7K/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" data-label="Facebook" aria-label="Facebook Cao Thị Giang">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.7v3h2.5V21h3.3z"/></svg>
+              </a>
+              <a class="social-btn lk" href="https://locket.cam/khumancaa" target="_blank" rel="noopener noreferrer" data-label="Locket" aria-label="Locket khumancaa">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.4c-.3 0-.6-.1-.9-.3C6.1 16.2 3 13 3 9.1 3 6.3 5.2 4.2 7.8 4.2c1.6 0 3.1.8 4.2 2.1 1.1-1.3 2.6-2.1 4.2-2.1 2.6 0 4.8 2.1 4.8 4.9 0 3.9-3.1 7.1-8.1 11-.3.2-.6.3-.9.3z"/></svg>
+              </a>
+              <a class="social-btn tt" href="https://www.tiktok.com/@khumanca?_r=1&amp;_t=ZS-9Cg4sPqByK4" target="_blank" rel="noopener noreferrer" data-label="TikTok" aria-label="TikTok @khumanca">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82a4.3 4.3 0 0 1-1.08-2.82h-3.1v12.4a2.6 2.6 0 1 1-1.85-2.48V9.77a5.7 5.7 0 1 0 4.95 5.63V9.13a7.3 7.3 0 0 0 4.28 1.38V7.41a4.3 4.3 0 0 1-3.2-1.59z"/></svg>
+              </a>
             </div>
 
             <!-- Cute Label-Maker Stickers -->
@@ -3159,7 +3457,7 @@
   <!-- Footer -->
   <footer class="site-footer">
     <p style="margin:0;"><strong>Cao Thị Giang</strong> · MSSV: <strong>25030344</strong> · Lớp <strong>QHX 7</strong></p>
-    <p style="margin:4px 0 0;">Học phần: <strong>Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo</strong> · ĐH Khoa học Xã hội và Nhân văn – ĐHQGHN</p>
+    <p style="margin:4px 0 0;">Học phần: <strong>Nhập môn Công nghệ số và ứng dụng trí tuệ nhân tạo</strong> · ĐH Khoa học Xã hội và Nhân văn – ĐHQGHN · <button class="replay-intro-link" id="replayIntroBtn" type="button">↺ Xem lại trang bìa</button></p>
   </footer>
 
   <!-- Persistent Mini BGM Player -->
@@ -4038,10 +4336,40 @@
       renderB6("all");
 
       /* ----------------------------------------------------------------
-         12. INITIAL BOOT
+         12. INTRO COVER SCREEN & INITIAL BOOT
          ---------------------------------------------------------------- */
-      const initial = location.hash.replace("#", "") || "about";
+      const introOverlay = document.getElementById("introOverlay");
+      const enterPortfolioBtn = document.getElementById("enterPortfolioBtn");
+      const replayIntroBtn = document.getElementById("replayIntroBtn");
+
+      function openIntro() {
+        document.body.classList.add("intro-open");
+        introOverlay.classList.remove("is-hidden");
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      function closeIntro(playMusic = true) {
+        introOverlay.classList.add("is-hidden");
+        document.body.classList.remove("intro-open");
+        if (playMusic && audio.paused) {
+          audio.volume = 0.72;
+          audio.play().then(() => syncAudioUI(true)).catch(() => {});
+        }
+        const activeView = document.querySelector(".tab-view.is-active");
+        if (activeView) observeReveals(activeView);
+      }
+
+      enterPortfolioBtn?.addEventListener("click", () => closeIntro(true));
+      replayIntroBtn?.addEventListener("click", openIntro);
+
+      const initialHash = location.hash.replace("#", "");
+      const initial = initialHash || "about";
       activateTab(initial, false);
+      // Show intro cover on homepage load (skip only if deep-linking directly to a specific assignment/projects/conclusion)
+      if (!initialHash || initialHash === "about" || initialHash === "intro") {
+        openIntro();
+      } else {
+        closeIntro(false);
+      }
     })();
   </script>
 </body>
